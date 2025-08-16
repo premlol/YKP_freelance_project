@@ -1,0 +1,263 @@
+/* =================================================== */
+/* COMPLETE CSS FOR INWARD.HTML                        */
+/* =================================================== */
+
+/* --- 1. General Setup & Theme Variables --- */
+:root {
+    --bg-color: #f4f7fc;
+    --card-color: #ffffff;
+    --primary-color: #0056b3;
+    --accent-color: #007bff;
+    --font-color: #212529;
+    --label-color: #5a6268;
+    --border-color: #ced4da;
+    --focus-border-color: #007bff;
+    --success-color: #28a745;
+    --error-color: #dc3545;
+}
+
+
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(135deg, #4239c54f 0%, #ffffff 100%);
+    color: var(--font-color);
+    margin: 0;
+
+}
+
+#app-header {
+
+   
+    color: white;
+    padding: 10px 20px;
+}
+.header-left {
+    display: flex;
+    align-items: center;
+}
+#app-logo {
+    height: 50px;
+    margin-right: 10px;
+}
+#app-title {
+    font-family:Verdana, Geneva, Tahoma, sans-serif, serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: white;
+}
+
+/* --- 2. Main Container & Header --- */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: var(--card-color);
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.container h1 {
+    text-align: center;
+    color: var(--font-color);
+    margin-bottom: 10px;
+    position:relative
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--label-color);
+    margin-bottom: 30px;
+}
+
+.home-button {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+.home-button:hover {
+    text-decoration: underline;
+}
+
+/* --- 3. Form Layout & Sections --- */
+.form-section {
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 25px;
+    margin-bottom: 25px;
+    position: relative; /* CRITICAL: This makes it the positioning context for absolute children */
+}
+.form-section legend {
+    padding: 0 10px;
+    margin-left: 20px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--label-color);
+    font-weight: 500;
+}
+
+input[type="date"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 10px;
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--font-color);
+    font-size: 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--focus-border-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+}
+
+/* --- 4. Button Styles (as requested) --- */
+.action-button, .save-button {
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    border: 1.5px solid transparent;
+    transition: all 0.2s ease-in-out;
+    margin-top: 15px;
+}
+
+/* Secondary Button: "Find DC Numbers" */
+.action-button {
+    background-color: var(--accent-color);
+    
+    color: var(--bg-color);
+}
+.action-button:hover {
+    background-color: var(--bg-color);
+    color: var(--font-color);
+    transform: translateY(-2px);
+    border-color: #212529;
+}
+
+/* Primary Button: "Save Inward Entry" */
+.save-button {
+    background-color: var(--accent-color);
+    color: var(--bg-color);  
+}
+.save-button:hover {
+    background-color:var(--bg-color);
+    color:var(--font-color);
+    transform: translateY(-2px);
+    border-color: var(--font-color);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+
+/* --- 5. Status & Error Messages --- */
+.error-message, .status-message {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: 500;
+}
+.error-message {
+    background-color: var(--error-color);
+    color: white;
+}
+.status-message.success {
+    background-color: var(--success-color);
+    color: white;
+}
+.status-message.error {
+    background-color: var(--error-color);
+    color: white;
+}
+
+/* --- 6. Outward Details Display --- */
+.outward-details-container {
+    background-color: #eef2f7;
+    border-radius: 6px;
+    padding: 15px;
+    margin-top: 20px;
+    border: 1px solid #d6e0f0;
+}
+.outward-details-container h4 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--primary-color);
+    border-bottom: 1px solid #d6e0f0;
+    padding-bottom: 10px;
+}
+.outward-details-container p {
+    margin: 5px 0;
+    color: var(--label-color);
+}
+.outward-details-container p span {
+    font-weight: 600;
+    color: var(--font-color);
+}
+
+
+/* --- 7. Utility Class --- */
+/* This class is in your HTML to hide/show sections */
+.hidden {
+    display: none !important;
+}
+
+/* Add this to static/inward.css */
+
+/* Add this to static/inward.css */
+
+/* Update this block in static/inward.css */
+/* Update this block in static/inward.css */
+#inwardDateGroup {
+    position: absolute; /* Position this group absolutely */
+    top: 15px;          /* Adjust vertical position from the top of the fieldset */
+    right: 20px;        /* Adjust horizontal position from the right of the fieldset */
+    z-index: 10;        /* Ensure it's above other elements if overlaps */
+    
+    /* Remove previous margin and max-width as absolute positioning overrides them */
+    /* margin-bottom: 15px; */
+    /* margin-left: 20px; */
+    /* margin-right: 20px; */
+    /* max-width: fit-content; */ 
+    
+    /* Ensure the label and input behave correctly within this group */
+    display: flex;       /* Use flexbox for label and input arrangement */
+    flex-direction: column; /* Stack label above input */
+    align-items: flex-end; /* Align contents to the right (for label) */
+}
+
+/* Positions the date input directly without changing HTML */
+#entrySection #date {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    width: 160px;
+    z-index: 10;
+}
+#entrySection #dcSelectorGroup {
+    margin-top: 10px;
+}

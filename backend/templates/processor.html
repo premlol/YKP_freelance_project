@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Processor Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='processor.css') }}">
+</head>
+<body>
+    <header id="app-header">
+        <img src="{{ url_for('static', filename='ykp pic white.png') }}" alt="Logo" id="app-logo">
+        <span id="app-title">YKP Textiles</span>
+    </header>
+        <div class="nav-links">
+        <a href="{{ url_for('dashboard') }}">← Back to main menu</a>
+    </div>
+
+
+        <div class="controls-panel">
+            <label for="processor-select">Select a Processor:</label>
+            <select id="processor-select" name="processor">
+                <option value="">-- Choose a Processor --</option>
+                {% for processor in processors %}
+                    <option value="{{ processor }}" {% if processor == selected_processor %}selected{% endif %}>
+                        {{ processor }}
+                    </option>
+                {% endfor %}
+            </select>
+            <label for="start-date">From:</label>
+<input type="date" id="start-date" value="{{ start_date or '' }}">
+
+<label for="end-date">To:</label>
+<input type="date" id="end-date" value="{{ end_date or '' }}">
+
+<button id="filter-btn" style="margin-top: 15px; padding: 10px;">Apply Filter</button>
+        </div>
+
+        {% if error %}
+            <p class="error-message">{{ error }}</p>
+        {% endif %}
+
+        {% if selected_processor %}
+            <div class="results-container">
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Design Name</th>
+                                <th>Outward PCs</th>
+                                <th>Outward Weight</th>
+                                <th>Balance Weight</th>
+                                <th>Balance PCs</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if records %}
+                                {% for record in records %}
+                                <tr>
+                                    <td>{{ record['Item Details'] }}</td>
+                                    <td>{{ record['Outward PCs'] }}</td>
+                                    <td>{{ "%.2f"|format(record['Outward Weight'] or 0) }}</td>
+                                    <td>{{ record['Balance Pcs'] }}</td>
+                                    <td>{{ "%.2f"|format(record['Balance Weight'] or 0) }}</td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                            <tr>
+                                <td colspan="5">No records found for this processor.</td>
+                            </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <script>
+    document.getElementById('filter-btn').addEventListener('click', function() {
+        const processor = document.getElementById('processor-select').value;
+        const startDate = document.getElementById('start-date').value;
+        const endDate = document.getElementById('end-date').value;
+
+        if (!processor) {
+            alert('Please select a processor.');
+            return;
+        }
+
+        let url = `/processor?processor=${encodeURIComponent(processor)}`;
+
+        if (startDate && endDate) {
+            url += `&start_date=${startDate}&end_date=${endDate}`;
+        }
+
+        window.location.href = url;
+    });
+</script>
+</body>
+</html>

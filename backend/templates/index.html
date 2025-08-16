@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Main Menu</title>
+  <!-- This links to the style.css file in your static folder -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header id="app-header">
+        <div class="header-left">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" id="app-logo">
+            <span id="app-title">YKP Textiles</span>
+        </div>
+  </header>
+ 
+  <div class="container">
+    <div class="button-group">
+      <!-- FIXED: This now correctly calls the 'outward_form' endpoint -->
+      <button onclick="window.location.href='{{ url_for('outward_form') }}';">Outward</button>
+      <button onclick="window.location.href='{{ url_for('inward') }}';">Inward</button>
+      <button onclick="window.location.href='{{ url_for('dashboard') }}';">Dashboard</button>
+    </div>
+  </div>
+</body>
+</html>

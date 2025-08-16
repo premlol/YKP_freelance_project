@@ -1,0 +1,136 @@
+/* Using CSS variables for easier theme management */
+:root {
+  --background-color: #ffffff; /* A softer, off-black for the background */
+  --primary-color: #ffffff;
+  --hover-background: #ffffffbb;
+  --hover-border-color: #3134ffbb; /* A vibrant accent color for hover */
+  --button-font-color: #000000;
+  --button-hover-font-color: #3134ffbb;
+  --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* A cleaner font stack */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+#app-header {
+
+   
+    color: white;
+    padding: 10px 20px;
+}
+.header-left {
+    display: flex;
+    align-items: center;
+}
+#app-logo {
+    height: 50px;
+    margin-right: 10px;
+}
+#app-title {
+    font-family:Verdana, Geneva, Tahoma, sans-serif, serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: white;
+}
+body, html {
+  height: 100%;
+  width: 100%;
+  /* Using a subtle gradient instead of solid black */
+  background: linear-gradient(135deg, #4239c54f 0%, var(--background-color) 100%);
+  font-family: var(--font-family);
+  color: var(--primary-color); /* Ensure text is visible on the dark background */
+}
+
+.container {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px; /* Add some padding for smaller screens */
+}
+
+.button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+button {
+  padding: 22px 60px;
+  font-size: 21px;
+  font-weight: 600; /* Make font slightly bolder */
+  background-color: var(--primary-color);
+  color: var(--button-font-color);
+  border: 3px solid var(--primary-color);
+  border-radius: 8px; /* Slightly more rounded corners */
+  cursor: pointer;
+  letter-spacing: 0.5px; /* Add some space between letters */
+  /* Smoother and more comprehensive transition */
+  transition: all 0.3s ease-in-out;
+}
+
+button:hover {
+  background-color: var(--hover-background);
+  color: var(--button-hover-font-color);
+  border-color: var(--hover-border-color); /* Glow with the accent color on hover */
+  transform: scale(1.05) translateY(-5px); /* Lift the button up on hover */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4); /* Add a shadow for depth */
+}
+
+button:active {
+  /* Style for when the button is being clicked */
+  transform: scale(0.98);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+/* =================================================== */
+/* CSS FOR BUTTONS ALONE                             */
+/* =================================================== */
+
+/* --- Common styles for both buttons --- */
+.action-button, .save-button {
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: sans-serif; /* Or your preferred font */
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    border: 2px solid transparent; /* Reserve space for border */
+    transition: all 0.2s ease-in-out;
+    margin-top: 10px; /* Provides some space above the button */
+}
+
+/* --- Style for the SECONDARY "Find DC Numbers" button --- */
+.action-button {
+    background-color: transparent;
+    border-color: #007bff;
+    color: #007bff;
+}
+
+.action-button:hover {
+    background-color: #007bff;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* --- Style for the PRIMARY "Save Inward Entry" button --- */
+.save-button {
+    background-color: #28a745; /* A clear green for the main save action */
+    color: #ffffff;
+    border: none;
+}
+
+.save-button:hover {
+    background-color: #218838; /* A darker green on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* This is the class your HTML uses to hide/show elements */
+.hidden {
+    display: none !important;
+}

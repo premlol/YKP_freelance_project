@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Menu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+ <header id="app-header">
+        <div class="header-left">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" id="app-logo">
+            <span id="app-title">YKP Textiles</span>
+        </div>
+  </header>
+    <div class="nav-links">
+        <a href="{{ url_for('index') }}">← Back to Main Menu</a>
+    </div>
+
+    <div class="container">
+        <div class="button-group">
+            <button onclick="window.location.href='{{ url_for('processor') }}';">Processor</button>
+            <button onclick="window.location.href='{{ url_for('design') }}';">Design</button>
+        </div>
+    </div>
+
+</body>
+</html>

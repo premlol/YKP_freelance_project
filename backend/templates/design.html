@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Details</title>
+   
+    <link rel="stylesheet" href="{{ url_for('static', filename='processor.css') }}">
+</head>
+<body>
+    <header id="app-header">
+        <img src="{{ url_for('static', filename='ykp pic white.png') }}" alt="Logo" id="app-logo">
+        <span id="app-title">YKP Textiles</span>
+    </header>
+            <div class="nav-links">
+        <a href="{{ url_for('dashboard') }}">← Back</a>
+    </div>
+
+ 
+
+        <div class="controls-panel">
+            <label for="design-select">Select a Design:</label>
+            <select id="design-select" name="design">
+                <option value="">-- Choose a Design --</option>
+                {% for design in designs %}
+                    <option value="{{ design }}" {% if design == selected_design %}selected{% endif %}>
+                        {{ design }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        {% if error %}
+            <p class="error-message">{{ error }}</p>
+        {% endif %}
+
+        {% if selected_design %}
+            <div class="results-container">
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Processor / Item</th>
+                                <th>Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if record_data %}
+                                {% for key, value in record_data.items() %}
+                                    {% if value is not none and value != 'NULL' and key != 'Row Labels' %}
+                                    <tr>
+                                        <td>{{ key }}</td>
+                                        <td>{{ value }}</td>
+                                    </tr>
+                                    {% endif %}
+                                {% endfor %}
+                            {% else %}
+                            <tr>
+                                <td colspan="2">No records found for this design.</td>
+                            </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <script>
+        // This script automatically reloads the page with the selected design
+        document.getElementById('design-select').addEventListener('change', function() {
+            const selectedValue = this.value;
+            if (selectedValue) {
+                window.location.href = `/design?design=${encodeURIComponent(selectedValue)}`;
+            } else {
+                window.location.href = '/design';
+            }
+        });
+    </script>
+</body>
+</html>

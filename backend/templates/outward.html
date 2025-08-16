@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outward Entry Form</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='outward.css') }}">
+</head>
+<body>
+    <header id="app-header">
+        <div class="header-left">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" id="app-logo">
+            <span id="app-title">YKP Textiles</span>
+        </div>
+    </header>
+
+
+        <a href="{{ url_for('index') }}" class="home-button">← Back to Main Menu</a>
+    </div>
+    <div id="server-data"></div>
+
+
+    <div id="server-data" data-record='{{ record_data | tojson | safe }}' style="display: none;"></div>
+    <div id="message-box"></div>
+
+    <div class="top-row" id="top-row">
+        <input type="date" id="date" placeholder="Date">
+        
+        <div class="input-with-button">
+            <select id="processingname">
+                <option value="" disabled selected>-- Select Processor --</option>
+                {% for processor in processors %}
+                    <option value="{{ processor }}" {% if processor == record_data['Processor Name'] %}selected{% endif %}>
+                        {{ processor }}
+                    </option>
+                {% endfor %}
+            </select>
+            <button id="addProcessorBtn" class="add-new-btn" title="Add New Processor">+</button>
+        </div>
+
+        <div class="input-with-button">
+            <select id="design">
+                <option value="" disabled selected>-- Select Design --</option>
+                {% for design in designs %}
+                    <option value="{{ design }}" {% if design == record_data['Item Details'] %}selected{% endif %}>
+                        {{ design }}
+                    </option>
+                {% endfor %}
+            </select>
+            <button id="addDesignBtn" class="add-new-btn" title="Add New Design">+</button>
+        </div>
+    </div>
+
+    <div id="form-container">
+        <div id="dc-section" style="display: none;">
+            <input type="text" id="dcNoInput" placeholder="DC No">
+        </div>
+
+        <div id="scroll-wrapper">
+            <div id="input-section">
+                <div id="input-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="summary-bar">
+        <div>Total Pieces: <span id="totalPieces">0</span></div>
+        <div>Total Weight: <span id="totalWeight">0.000</span></div>
+    </div>
+
+    <div class="action-buttons-container">
+        <button id="print-button">Print</button>
+        <button id="submit-button">Save</button>
+    </div>
+
+    <script src="{{ url_for('static', filename='outward.js') }}" defer></script>
+</body>
+</html>

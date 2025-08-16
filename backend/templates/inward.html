@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inward Entry</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='inward.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+</head>
+<body>
+  <header id="app-header">
+        <div class="header-left">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" id="app-logo">
+            <span id="app-title">YKP Textiles</span>
+        </div>
+  </header>
+    <div class="container">
+        <a href="{{ url_for('index') }}" class="home-button">Back to Main Menu</a>
+        <h1>Inward Entry</h1>
+        
+
+        {% if error %}
+        <div class="error-message"><strong>Error:</strong> {{ error }}</div>
+        {% endif %}
+    <div class="top-row" id="top-row">
+        
+        <form id="inwardForm">
+            <fieldset class="form-section">
+                <legend>1. Find Outward Reference</legend>
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label for="processorName">Processor Name</label>
+                        <select id="processorName" name="processorName" required>
+                            <option value="">-- Select Processor --</option>
+                            {% for processor in processors %}
+                            <option value="{{ processor }}">{{ processor }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="designNo">Design Name</label>
+                        <select id="designNo" name="designNo" required>
+                            <option value="">-- Select Design --</option>
+                            {% for design in designs %}
+                            <option value="{{ design }}">{{ design }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <button type="button" id="findDcsBtn" class="action-button">Find DC Numbers</button>
+            </fieldset>
+
+            <fieldset id="entrySection" class="form-section hidden">
+                <legend>2. Enter Inward Details</legend>
+                <input type="date" id="date" placeholder="Date">
+                <div id="dcSelectorGroup" class="input-group">
+                    <label for="dcNumber">Select DC Number</label>
+                    <select id="dcNumber" name="dcNumber" required>
+                        <!-- Options will be added here by JavaScript -->
+                    </select>
+                </div>
+
+                <!-- NEW: Section to display outward details -->
+            
+                <div id="outwardDetails" class="outward-details-container hidden">
+    <h4>Outward Details</h4>
+    <p><strong>Total Outward PCs:</strong> <span id="originalOutwardPcsDisplay">--</span></p>
+    <p><strong>Total Outward Weight (kg):):</strong> <span id="originalOutwardWeightDisplay">--</span></p>
+    
+    <p><strong>Balance PCs:</strong> <span id="balancePcsDisplay">--</span></p>
+    <p><strong>Balance Weight (kg):</strong> <span id="balanceWeightDisplay">--</span></p>
+</div>
+
+                <div id="inwardDataGroup" class="form-grid hidden">
+                    <div class="input-group">
+                        <label for="inwardPieces">Total Pieces Received</label>
+                        <input type="number" id="inwardPieces" name="inwardPieces" required min="0" placeholder="e.g., 100">
+                    </div>
+                    <div class="input-group">
+                        <label for="inwardWeight">Total Weight Received (kg)</label>
+                        <input type="number" id="inwardWeight" name="inwardWeight" required step="0.01" min="0" placeholder="e.g., 15.50">
+                    </div>
+                </div>
+            </fieldset>
+
+            <button type="submit" id="saveBtn" class="save-button hidden">Save Inward Entry</button>
+        </form>
+
+        <div id="statusMessage" class="status-message hidden"></div>
+
+    </div>
+    <script src="{{ url_for('static', filename='inward.js') }}"></script>
+</body>
+</html>

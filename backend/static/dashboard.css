@@ -1,0 +1,89 @@
+/* static/style.css */
+
+/* Basic styling for the entire page */
+:root {
+  --background-color: #121212; /* A softer, off-black for the background */
+  --primary-color: #ffffff;
+  --hover-background: #2a2a2a;
+  --hover-border-color: #007bff; /* A vibrant accent color for hover */
+  --button-font-color: #000000;
+  --button-hover-font-color: #ffffff;
+  --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* A cleaner font stack */
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; /* Full viewport height */
+  background-color: var(--hover-background); /* Light grey background */
+}
+
+.home-button {
+    display: inline-block;
+    margin:auto;
+    color:#0056b3;
+    text-decoration: none;
+    font-weight: 500;
+}
+.home-button:hover {
+    text-decoration: underline;
+}
+
+
+/* Styling for the group of buttons */
+.button-group {
+  display: flex;
+  flex-direction: column; /* Stack buttons vertically */
+  gap: 30px; /* Space between the buttons */
+}
+/* This will position the 'Back' link container */
+.nav-links {
+    position:absolute; /* Position it relative to the page body */
+    top: 20px;          /* 20px from the top edge */
+    left: 20px;         /* 20px from the left edge */
+}
+
+/* Optional: Style for the link itself */
+.nav-links a {
+    text-decoration: none;
+    color: #000000; /* A nice, clear blue */
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.nav-links a:hover {
+    text-decoration: underline;
+}
+
+
+/* General button styling */
+button {
+  padding: 22px 60px;
+  font-size: 21px;
+  font-weight: 600; /* Make font slightly bolder */
+  background-color: var(--primary-color);
+  color: var(--button-font-color);
+  border: 3px solid var(--primary-color);
+  border-radius: 8px; /* Slightly more rounded corners */
+  cursor: pointer;
+  letter-spacing: 0.5px; /* Add some space between letters */
+  /* Smoother and more comprehensive transition */
+  transition: all 0.3s ease-in-out;
+}
+
+/* Style for when a user hovers over a button */
+button:hover {
+  background-color: var(--hover-background);
+  color: var(--button-hover-font-color);
+  border-color: var(--hover-border-color); /* Glow with the accent color on hover */
+  transform: scale(1.05) translateY(-5px); /* Lift the button up on hover */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4); /* Add a shadow for depth */
+}
+/* Style for when a button is clicked */
+button:active {
+    transform: translateY(1px); /* Push the button down on click */
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.1);
+}
